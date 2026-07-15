@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Balanza de la Justicia</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <section id="welcome" class="card welcome-card">
+      <h1>⚖️ La Balanza de la Justicia</h1>
+      <p>Escribe tu nombre, resuelve los dilemas y mira cómo queda tu posición en el ranking.</p>
+      <div class="actions"><input id="name" maxlength="24" placeholder="Tu nombre"><button id="join">Comenzar</button></div>
+      <p id="error" class="error"></p>
+    </section>
+
+    <section id="game" class="hidden">
+      <header><div><h1>⚖️ La Balanza de la Justicia</h1><p id="welcome-player"></p></div></header>
+      <div class="grid">
+        <section class="card question-card">
+          <p id="round">Lee con atención y escoge la decisión más justa.</p>
+          <h2 id="question-text"></h2>
+          <p id="idea" class="idea"></p>
+          <div id="options"></div>
+          <section id="reflection" class="reflection hidden"><h3>Aprendamos de esta decisión</h3><p id="feedback"></p><p id="correct-answer"></p><p id="explanation"></p><button id="next" class="secondary">Siguiente dilema</button></section>
+          <section id="word-search" class="game-panel hidden"><h2>🔎 Sopa de letras</h2><p>Busca las palabras de justicia en horizontal, vertical, diagonal o al revés. Selecciona desde la primera hasta la última letra.</p><div id="word-list"></div><div id="letter-grid"></div><p id="word-feedback"></p><button id="memory-start" class="secondary hidden">Jugar memoria de justicia</button></section>
+          <section id="memory-game" class="game-panel hidden"><h2>🧠 Memoria de justicia</h2><p>Voltea dos cartas para unir cada valor con su significado.</p><div id="memory-grid"></div><p id="memory-feedback"></p></section>
+          <section id="finished" class="reflection hidden"><h3>¡Terminaste!</h3><p>Tu resultado ya aparece en el ranking general.</p></section>
+        </section>
+        <aside class="card records-card"><h2>🏆 Ranking general</h2><p class="small">Puntos y decisiones justas de cada persona.</p><ol id="scores"></ol><p id="player-count"></p></aside>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="/static/game.js"></script>
+</body>
+</html>

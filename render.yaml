@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: balanza-de-la-justicia
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
